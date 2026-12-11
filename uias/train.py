@@ -277,7 +277,7 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--adapter", required=True, help="private module:factory")
     parser.add_argument("--output", type=Path, default=Path("results"))
     parser.add_argument("--folds", type=int, default=7)
-    parser.add_argument("--test-groups-per-fold", type=int, default=2)
+    parser.add_argument("--test-groups-per-fold", type=int, default=6)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--seed", type=int, default=42)

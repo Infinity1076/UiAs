@@ -72,17 +72,19 @@ def make_group_disjoint_folds(
     if not 1 <= test_groups_per_fold < len(groups):
         raise ValueError("invalid number of held-out groups")
 
-    candidates = list(combinations(groups, test_groups_per_fold))
-    if folds > len(candidates):
-        raise ValueError("requested more folds than unique held-out group sets")
+    if folds < 2 or folds * test_groups_per_fold != len(groups):
+        raise ValueError(
+            "folds * test_groups_per_fold must equal the number of participants"
+        )
 
     rng = np.random.default_rng(seed)
-    selected = rng.permutation(len(candidates))[:folds]
+    shuffled = tuple(groups[i] for i in rng.permutation(len(groups)))
+
     result: list[Fold] = []
-    for index, candidate_index in enumerate(selected):
-        test = tuple(candidates[int(candidate_index)])
-        train = tuple(group for group in groups if group not in test)
-        if set(train) & set(test):
-            raise AssertionError("train/test group leakage")
+    for index in range(folds):
+        start = index * test_groups_per_fold
+        test = shuffled[start : start + test_groups_per_fold]
+        test_set = set(test)
+        train = tuple(group for group in groups if group not in test_set)
         result.append(Fold(index=index, train_groups=train, test_groups=test))
     return result
