@@ -94,7 +94,6 @@ IWR1843BOOST/DCA1000. The gate provides software-synchronized acquisition
 rounds; it does not imply shared hardware-clock synchronization.
 
 
-
 ## Workflow
 
 ### 1. Preprocess
